@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lockup Masjid</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/img/yc-logo.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/masjid-large.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-lock-body.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/img/hero-lock-shackle.webp" as="image" type="image/webp">
+  <script>
+    /* Opening animation: once per visit, never with reduced motion. If anything fails the hero simply shows. */
+    try {
+      if (!sessionStorage.getItem('opened') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.className = 'opening';
+        setTimeout(function () { document.documentElement.classList.remove('opening', 'is-go'); }, 6000);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+
+  <!-- ============ HERO ============
+       css/style.css draws it finished. js/hero.js plays the opening once per visit,
+       js/scroll.js slams the padlock down and pulls the tape across on the way down. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <div class="hero__paper" aria-hidden="true"></div>
+      <i class="hero__scribble" aria-hidden="true"></i><i class="hero__scribble hero__scribble--black" aria-hidden="true"></i>
+
+      <div class="hero__top">
+        <img class="hero__logo" src="assets/img/yc-logo.webp" width="182" height="200" alt="Youth Club">
+        <!-- LOCKUP MASJID: the poster's own lettering, one drawing per letter so each can be stamped -->
+        <h1 class="title" id="hero-title" role="img" aria-label="Lockup Masjid">
+          <span class="lock"><img class="lock__shackle" src="assets/img/hero-lock-shackle.webp" width="433" height="672" alt=""><img class="lock__body" src="assets/img/hero-lock-body.webp" width="433" height="672" alt=""></span>
+          <svg class="title__masjid" viewBox="730 1168 734 416"><path d="M743 1572C743 1567 742 1490 739 1400C737 1310 736 1233 736 1229L736 1221L762 1219C777 1218 789 1217 789 1218C789 1218 792 1237 795 1260C800 1300 815 1408 822 1455C823 1467 825 1475 825 1475C826 1474 827 1464 828 1454C828 1444 831 1412 834 1384C837 1356 841 1306 844 1274C847 1237 850 1214 851 1213C852 1213 904 1208 904 1209C905 1210 912 1552 912 1560L912 1568L894 1569C884 1570 876 1570 876 1570C875 1569 873 1450 871 1379L871 1333L865 1384C862 1412 856 1466 852 1504C848 1541 845 1572 845 1572C844 1573 811 1575 811 1574C810 1574 802 1521 792 1457C782 1392 774 1339 774 1338C774 1338 774 1341 774 1345C775 1358 776 1405 778 1450C780 1540 781 1576 780 1577C780 1577 775 1578 768 1578C762 1579 754 1579 750 1580L743 1580L743 1572ZM922 1566C922 1561 960 1205 961 1205C961 1204 1006 1201 1006 1202C1008 1203 1059 1555 1058 1556C1057 1557 1019 1560 1019 1558C1018 1558 1016 1546 1014 1531L1011 1505L1004 1505C1001 1505 991 1506 983 1507C974 1508 967 1508 967 1508C966 1509 963 1540 962 1553L961 1564L955 1564C952 1565 945 1565 939 1565C933 1566 927 1566 925 1567C923 1567 922 1567 922 1566ZM1094 1555C1076 1550 1066 1538 1062 1517C1061 1510 1058 1426 1059 1425C1060 1425 1097 1422 1097 1423C1097 1423 1098 1441 1098 1462C1099 1504 1100 1509 1105 1513C1113 1520 1129 1516 1133 1505C1135 1499 1133 1435 1130 1426C1128 1419 1122 1412 1099 1387C1056 1340 1057 1342 1056 1279C1055 1245 1055 1240 1057 1232C1063 1205 1081 1191 1114 1190C1146 1188 1161 1200 1166 1230C1167 1237 1169 1309 1168 1310C1168 1311 1132 1313 1132 1313C1131 1312 1131 1296 1130 1277C1129 1239 1129 1236 1123 1232C1118 1229 1107 1230 1103 1233C1096 1238 1095 1247 1097 1296C1098 1321 1098 1321 1121 1345C1173 1402 1173 1401 1174 1477C1174 1518 1172 1528 1159 1540C1147 1553 1115 1560 1094 1555ZM1185 1548C1182 1547 1181 1544 1181 1524L1181 1508L1193 1508C1208 1508 1213 1505 1216 1495C1216 1492 1216 1443 1213 1339C1211 1256 1210 1187 1210 1187C1211 1186 1249 1183 1250 1184C1251 1185 1257 1489 1256 1498C1253 1526 1238 1542 1212 1547C1204 1549 1190 1549 1185 1548ZM1279 1531C1279 1526 1277 1449 1275 1359C1273 1269 1271 1192 1271 1188L1271 1181L1291 1180C1302 1179 1310 1179 1311 1179C1311 1179 1320 1536 1319 1537C1319 1537 1284 1540 1280 1540C1279 1540 1279 1536 1279 1531ZM1343 1535C1343 1534 1341 1462 1339 1376C1337 1289 1336 1209 1335 1197L1335 1177L1368 1175C1415 1171 1427 1174 1439 1190C1450 1206 1450 1202 1453 1333C1456 1491 1457 1487 1449 1503C1439 1524 1424 1530 1379 1533C1366 1534 1353 1535 1350 1535C1345 1536 1343 1536 1343 1535ZM1403 1490C1409 1489 1413 1485 1415 1479C1416 1473 1411 1231 1409 1225C1406 1215 1402 1213 1386 1214L1376 1215L1376 1235C1377 1250 1382 1485 1382 1492C1382 1493 1396 1492 1403 1490ZM998 1468C1005 1468 1006 1468 1005 1465C1004 1462 996 1401 990 1354C985 1314 984 1310 984 1316C983 1320 982 1342 980 1364C978 1386 975 1418 973 1436C972 1453 970 1468 970 1469C970 1471 974 1471 998 1468Z"/></svg>
+          <svg class="title__letter" style="left:-0.183%;width:14.201%;--i:0" viewBox="-4 28 311 1190"><path fill-rule="evenodd" d="M0 672C0 240 0 131 1 131C2 131 33 130 70 128C106 126 138 124 140 124L143 124L143 593L143 1061L145 1061C147 1061 182 1059 225 1057C268 1055 302 1053 303 1053C303 1053 303 1085 303 1125L303 1196L297 1197C293 1197 228 1200 152 1204C75 1208 10 1211 6 1212L0 1212L0 672Z"/></svg>
+          <svg class="title__letter" style="left:14.064%;width:16.484%;--i:1" viewBox="308 28 361 1190"><path fill-rule="evenodd" d="M445 1198C369 1189 327 1146 315 1064C313 1048 312 270 315 251C328 147 391 95 505 95C598 95 648 137 662 226L664 241L664 638C664 1077 665 1040 658 1070C642 1143 595 1185 514 1197C503 1199 456 1200 445 1198ZM501 1054C511 1050 519 1040 521 1026C523 1014 522 264 520 257C515 244 507 239 491 239C471 239 461 247 458 266C455 278 456 1028 458 1036C464 1053 481 1061 501 1054Z"/></svg>
+          <svg class="title__letter" style="left:31.096%;width:15.982%;--i:2" viewBox="681 28 350 1190"><path fill-rule="evenodd" d="M816 1179C741 1169 701 1127 688 1047C686 1028 685 250 688 230C703 127 766 76 878 76C965 76 1011 117 1025 208C1026 218 1026 232 1027 331L1027 443L1024 443C1023 443 996 445 964 446C932 448 904 449 902 449L897 449L897 349C897 244 897 242 892 233C887 223 881 220 866 220C846 220 837 228 833 247C831 257 832 1006 834 1014C837 1029 846 1037 862 1037C881 1037 892 1028 896 1009C897 1004 897 982 897 887L897 770L901 770C904 770 929 768 958 767C988 765 1015 764 1019 764L1027 763L1027 883C1027 955 1027 1009 1026 1017C1018 1115 978 1164 892 1177C874 1180 833 1181 816 1179Z"/></svg>
+          <svg class="title__letter" style="left:47.763%;width:19.452%;--i:3" viewBox="1046 28 426 1190"><clipPath id="cut-k"><path d="M1040 0H1467L1442 104L1443 1000L1448 1040L1462 1085L1480 1118V1200H1040z"/></clipPath><path fill-rule="evenodd" d="M1050 618C1050 186 1050 77 1051 77C1052 77 1083 76 1120 74C1156 72 1188 70 1190 70L1193 70L1193 243C1193 397 1192 455 1190 502L1190 516L1194 495C1205 447 1227 356 1269 194C1297 83 1302 65 1302 65C1302 64 1414 59 1454 57C1460 56 1492 55 1524 53C1556 52 1583 50 1583 50C1584 50 1584 222 1584 508C1584 1000 1584 974 1589 984C1599 1003 1632 1003 1643 983C1649 973 1649 1008 1649 506L1649 47L1651 47C1652 47 1683 45 1718 43C1753 42 1784 40 1787 40L1791 39L1791 509C1790 1028 1791 984 1784 1013C1766 1095 1707 1138 1610 1141C1511 1144 1457 1100 1443 1007C1442 995 1441 975 1441 549L1440 104L1376 325L1311 546L1389 841C1432 1003 1467 1136 1467 1136C1466 1137 1306 1145 1305 1144C1304 1143 1266 986 1243 890C1223 801 1207 728 1196 672C1192 654 1190 640 1189 640C1189 641 1190 649 1190 659C1192 704 1193 790 1193 963L1193 1150L1191 1151C1190 1151 1160 1152 1124 1154C1089 1156 1058 1157 1055 1158L1050 1158L1050 618Z" clip-path="url(#cut-k)"/></svg>
+          <svg class="title__letter" style="left:65.571%;width:16.393%;--i:4" viewBox="1436 28 359 1190"><clipPath id="cut-u"><path d="M1800 0H1464L1440 104L1441 1000L1446 1040L1460 1085L1478 1118V1200H1800z"/></clipPath><path fill-rule="evenodd" d="M1050 618C1050 186 1050 77 1051 77C1052 77 1083 76 1120 74C1156 72 1188 70 1190 70L1193 70L1193 243C1193 397 1192 455 1190 502L1190 516L1194 495C1205 447 1227 356 1269 194C1297 83 1302 65 1302 65C1302 64 1414 59 1454 57C1460 56 1492 55 1524 53C1556 52 1583 50 1583 50C1584 50 1584 222 1584 508C1584 1000 1584 974 1589 984C1599 1003 1632 1003 1643 983C1649 973 1649 1008 1649 506L1649 47L1651 47C1652 47 1683 45 1718 43C1753 42 1784 40 1787 40L1791 39L1791 509C1790 1028 1791 984 1784 1013C1766 1095 1707 1138 1610 1141C1511 1144 1457 1100 1443 1007C1442 995 1441 975 1441 549L1440 104L1376 325L1311 546L1389 841C1432 1003 1467 1136 1467 1136C1466 1137 1306 1145 1305 1144C1304 1143 1266 986 1243 890C1223 801 1207 728 1196 672C1192 654 1190 640 1189 640C1189 641 1190 649 1190 659C1192 704 1193 790 1193 963L1193 1150L1191 1151C1190 1151 1160 1152 1124 1154C1089 1156 1058 1157 1055 1158L1050 1158L1050 618Z" clip-path="url(#cut-u)"/></svg>
+          <svg class="title__letter" style="left:83.151%;width:17.032%;--i:5" viewBox="1821 28 373 1190"><path fill-rule="evenodd" d="M1825 579C1825 147 1825 38 1826 38C1827 38 1867 36 1914 34C2008 29 2033 28 2053 31C2143 41 2184 93 2189 199C2190 227 2190 382 2189 410C2185 500 2155 552 2093 578C2064 590 2042 594 1979 598L1968 598L1968 855L1968 1111L1966 1112C1965 1112 1935 1113 1900 1115C1864 1117 1833 1118 1830 1119L1825 1119L1825 579ZM1992 458C2026 456 2040 448 2047 425C2050 415 2050 212 2047 202C2042 186 2031 176 2013 173C2007 172 2000 172 1977 174L1968 174L1968 317L1968 459L1973 459C1976 458 1985 458 1992 458Z"/></svg>
+          <span class="title__tape"><i></i></span>
+        </h1>
+        <p class="hero__theme"><span>THEME THIS TIME: <b>ENSLAVED!</b></span></p>
+        <a class="button hero__cta" href="#register">Lock me in</a>
+      </div>
+
+      <img class="hero__masjid" src="assets/img/masjid-large.webp" width="2000" height="956" alt="Bahria Grand Jamia Mosque, Lahore" fetchpriority="high">
+    </div>
+  </section>
+
+  <!-- ============ EVENT DETAILS ============ -->
+  <section class="details" id="event-details" aria-labelledby="details-title">
+    <div class="details__sheet">
+      <div class="scribble scribble--yellow" aria-hidden="true"></div>
+      <div class="scribble scribble--red" aria-hidden="true"></div>
+
+      <div class="details__in">
+        <h2 class="stamp" id="details-title">A Night Beyond the Ordinary</h2>
+
+        <div class="facts">
+          <div class="fact fact--when">
+            <div class="fact__shade" aria-hidden="true"></div>
+            <h3>WHEN</h3>
+            <p class="fact__big"><span><em><b>Sat</b> 16 Jan,</em> <em>7 PM</em></span> <span><em>to <b>Sun</b> 17 Jan,</em> <em>6 AM</em></span></p>
+            <p class="note">You're up till 4 anyway.</p>
+          </div>
+          <div class="fact fact--where">
+            <div class="fact__shade" aria-hidden="true"></div>
+            <h3>WHERE</h3>
+            <p class="fact__big">Bahria Grand Mosque, Lahore</p>
+          </div>
+          <div class="fact fact--who">
+            <div class="fact__shade" aria-hidden="true"></div>
+            <h3>WHO</h3>
+            <p class="fact__big"><span>Boys,</span> <span>14 to 24</span></p>
+            <p class="note">Bring the whole group chat.</p>
+          </div>
+          <div class="fact fact--damage">
+            <div class="fact__shade" aria-hidden="true"></div>
+            <h3>THE DAMAGE</h3>
+            <p class="fact__big">PKR 1400</p>
+            <p class="fact__more"><b>PKR 900</b> for early bird or groups</p>
+            <p class="note">Less than your last food order.</p>
+          </div>
+        </div>
+
+        <a class="button button--red details__cta" href="#register">Get my ticket</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIBE CHECK ============
+       Runs entirely in the page (js/vibe.js). Nothing is saved, tracked or sent. -->
+  <section class="vibe" id="vibe-check" aria-labelledby="vibe-title">
+    <div class="vibe__tape" aria-hidden="true"><i></i><i></i></div>
+    <form class="vibe__in" autocomplete="off">
+      <h2 class="vibe__title" id="vibe-title">Vibe check: how many chains you got?</h2>
+      <p class="vibe__line"><span id="vibe-line">Tap everything that's lowkey you.</span> <span class="vibe__watch">No one's Watching; Allah is, though</span></p>
+
+      <div class="sheet">
+        <div class="sheet__shade" aria-hidden="true"></div>
+        <ul class="sheet__list" role="list" aria-labelledby="vibe-line">
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="dopamine" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M5 7C16 4 32 6 43 5c1 12-1 25 1 38-13 2-26-1-39 1C7 31 4 19 5 7z"/><path class="check__tick" pathLength="1" d="M9 27c4 3 8 9 11 15C27 25 38 10 55-2"/></svg>
+                <span>I can't eat without watching something</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="dopamine" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M6 5c12 2 25-1 37 2 2 11 0 24 0 36-12 2-25 0-37 1C4 32 7 18 6 5z"/><path class="check__tick" pathLength="1" d="M10 28c4 2 8 8 10 13C28 24 40 11 56 1"/></svg>
+                <span>I scroll till 3am then regret it</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="desires" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M4 6c13-1 26 1 40-1-1 13 1 26-1 39-12-1-25 2-38 0C6 32 3 19 4 6z"/><path class="check__tick" pathLength="1" d="M8 24c5 4 9 10 12 17C26 26 37 9 53-3"/></svg>
+                <span>I keep doing the thing I promised I'd quit</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="validation" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M5 7C16 4 32 6 43 5c1 12-1 25 1 38-13 2-26-1-39 1C7 31 4 19 5 7z"/><path class="check__tick" pathLength="1" d="M9 27c4 3 8 9 11 15C27 25 38 10 55-2"/></svg>
+                <span>I'd rather fit in than say no</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="obsession" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M6 5c12 2 25-1 37 2 2 11 0 24 0 36-12 2-25 0-37 1C4 32 7 18 6 5z"/><path class="check__tick" pathLength="1" d="M10 28c4 2 8 8 10 13C28 24 40 11 56 1"/></svg>
+                <span>I'm in a "talking stage" I know isn't halal</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="desires" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M4 6c13-1 26 1 40-1-1 13 1 26-1 39-12-1-25 2-38 0C6 32 3 19 4 6z"/><path class="check__tick" pathLength="1" d="M8 24c5 4 9 10 12 17C26 26 37 9 53-3"/></svg>
+                <span>I've seen stuff online I wish I could unsee</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="dopamine" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M5 7C16 4 32 6 43 5c1 12-1 25 1 38-13 2-26-1-39 1C7 31 4 19 5 7z"/><path class="check__tick" pathLength="1" d="M9 27c4 3 8 9 11 15C27 25 38 10 55-2"/></svg>
+                <span>My salah depends on my mood</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" data-topic="desires" autocomplete="off">
+                <svg class="check__box" viewBox="0 -6 58 54" aria-hidden="true"><path class="check__square" d="M6 5c12 2 25-1 37 2 2 11 0 24 0 36-12 2-25 0-37 1C4 32 7 18 6 5z"/><path class="check__tick" pathLength="1" d="M10 28c4 2 8 8 10 13C28 24 40 11 56 1"/></svg>
+                <span>I feel guilty, make tawbah, then do it again</span>
+              </label>
+            </li>
+        </ul>
+      </div>
+
+      <div class="tray">
+        <div class="chain" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
+        <div class="meter" role="meter" aria-labelledby="vibe-title" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div>
+      </div>
+
+      <div class="vibe__actions">
+        <button class="button vibe__check" type="submit"><span>How cooked am I?</span></button>
+        <button class="button button--line vibe__reset" type="button">Reset</button>
+      </div>
+
+      <div class="result" role="status"></div>
+    </form>
+  </section>
+
+  <!-- Between the sections: a chain that snaps, then tape that rips. Drawn by js/seams.js -->
+  <div class="seam seam--chain" aria-hidden="true"></div>
+
+  <!-- ============ THE TALKS ============
+       js/talks.js opens the talks and circles the vibe check picks. -->
+  <section class="talks" id="talks" aria-labelledby="talks-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="board">
+      <div class="board__paper" aria-hidden="true"></div>
+      <i class="board__tape" aria-hidden="true"></i><i class="board__tape" aria-hidden="true"></i>
+      <h2 class="talks__title" id="talks-title">The talks</h2>
+      <ul class="talks__list" role="list">
+        <li class="talk" data-topic="obsession">
+          <div class="talk__top">
+            <p class="talk__pick" id="pick-obsession" hidden>from your vibe check</p>
+            <div class="talk__row">
+              <h3 class="talk__head"><button type="button" aria-expanded="true" aria-controls="talk-obsession"><span class="talk__name">EMOTIONAL OBSESSION</span></button></h3>
+              <span class="talk__tap" aria-hidden="true">tap</span>
+            </div>
+            <ul class="talk__tags" role="list"><li>Breakups</li><li>Situationships</li></ul>
+            <p class="talk__learn"><b>You'll learn:</b> how to let go and move on.</p>
+            <svg class="talk__ring" aria-hidden="true"><path pathLength="1"/></svg>
+          </div>
+          <div class="talk__more" id="talk-obsession"><div><p>Why you're still stuck on someone, and what it's doing to you.</p></div></div>
+        </li>
+        <li class="talk" data-topic="desires">
+          <div class="talk__top">
+            <p class="talk__pick" id="pick-desires" hidden>from your vibe check</p>
+            <div class="talk__row">
+              <h3 class="talk__head"><button type="button" aria-expanded="true" aria-controls="talk-desires"><span class="talk__name">SLAVERY TO SEXUAL DESIRES</span></button></h3>
+              <span class="talk__tap" aria-hidden="true">tap</span>
+            </div>
+            <ul class="talk__tags" role="list"><li>Corn addiction</li></ul>
+            <p class="talk__learn"><b>You'll learn:</b> how to quit, and what to do when the urge hits.</p>
+            <svg class="talk__ring" aria-hidden="true"><path pathLength="1"/></svg>
+          </div>
+          <div class="talk__more" id="talk-desires"><div><p>Two talks: how it gets hold of you, and how much worse it can get.</p></div></div>
+        </li>
+        <li class="talk" data-topic="dopamine">
+          <div class="talk__top">
+            <p class="talk__pick" id="pick-dopamine" hidden>from your vibe check</p>
+            <div class="talk__row">
+              <h3 class="talk__head"><button type="button" aria-expanded="true" aria-controls="talk-dopamine"><span class="talk__name">THE DOPAMINE TRAP</span></button></h3>
+              <span class="talk__tap" aria-hidden="true">tap</span>
+            </div>
+            <ul class="talk__tags" role="list"><li>Doomscrolling</li><li>Gaming</li><li>Binge-watching</li></ul>
+            <p class="talk__learn"><b>You'll learn:</b> how to take your time and focus back.</p>
+            <svg class="talk__ring" aria-hidden="true"><path pathLength="1"/></svg>
+          </div>
+          <div class="talk__more" id="talk-dopamine"><div><p>Why you can't put it down, even when you're not enjoying it.</p></div></div>
+        </li>
+        <li class="talk" data-topic="validation">
+          <div class="talk__top">
+            <p class="talk__pick" id="pick-validation" hidden>from your vibe check</p>
+            <div class="talk__row">
+              <h3 class="talk__head"><button type="button" aria-expanded="true" aria-controls="talk-validation"><span class="talk__name">ADDICTION OF VALIDATION</span></button></h3>
+              <span class="talk__tap" aria-hidden="true">tap</span>
+            </div>
+            <ul class="talk__tags" role="list"><li>Clout chasing</li><li>People pleasing</li></ul>
+            <p class="talk__learn"><b>You'll learn:</b> how to stop living for their approval.</p>
+            <svg class="talk__ring" aria-hidden="true"><path pathLength="1"/></svg>
+          </div>
+          <div class="talk__more" id="talk-validation"><div><p>Why other people's opinions control what you do.</p></div></div>
+        </li>
+      </ul>
+      <a class="button button--red" href="#register">I want to hear this</a>
+    </div>
+  </section>
+
+  <div class="seam seam--tape" aria-hidden="true"></div>
+
+  <!-- ============ EVENT TIMELINE ============
+       A plain vertical list. js/timeline.js turns it sideways and ties it to the scroll. -->
+  <section class="timeline" id="event-timeline" aria-labelledby="timeline-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="timeline__run">
+      <div class="timeline__stage">
+        <div class="timeline__night" aria-hidden="true"></div>
+        <div class="timeline__in">
+          <h2 class="timeline__title" id="timeline-title"><span>Event timeline</span></h2>
+          <div class="timeline__track">
+            <div class="timeline__tape" aria-hidden="true"></div>
+            <ol class="timeline__list" role="list">
+          <li class="stop" aria-labelledby="stop-1">
+            <div class="stop__paper" id="stop-1">
+              <span class="stop__no">01</span>
+              <span class="stop__time">7:00 PM</span>
+              <h3 class="stop__title">LOCK IN</h3>
+              <p class="stop__line">Check in, grab your band, find your squad.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-2">
+            <div class="stop__paper" id="stop-2">
+              <span class="stop__no">02</span>
+              <h3 class="stop__title">4 TRAPS EXPOSED</h3>
+              <p class="stop__line">The talks. No filter.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-3">
+            <div class="stop__paper" id="stop-3">
+              <span class="stop__no">03</span>
+              <h3 class="stop__title">BUFFET DINNER</h3>
+              <p class="stop__line">Dinner and refreshments are on us.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-4">
+            <div class="stop__paper" id="stop-4">
+              <span class="stop__no">04</span>
+              <h3 class="stop__title">COMPETITIVE GAMES</h3>
+              <p class="stop__line">Squad vs squad, with a special giveaway for the winners.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-5">
+            <div class="stop__paper" id="stop-5">
+              <span class="stop__no">05</span>
+              <h3 class="stop__title">MIDNIGHT <span>1-ON-1</span> DISCUSSIONS</h3>
+              <p class="stop__line">Sit with an instructor and ask what you'd never ask in a crowd.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-6">
+            <div class="stop__paper" id="stop-6">
+              <span class="stop__no">06</span>
+              <h3 class="stop__title">QIYAM UL LAYL</h3>
+              <p class="stop__line">Night prayer together in the masjid.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-7">
+            <div class="stop__paper" id="stop-7">
+              <span class="stop__no">07</span>
+              <h3 class="stop__title">QUIET HOUR</h3>
+              <p class="stop__line">Just you and Allah, before Fajr.</p>
+            </div>
+          </li>
+          <li class="stop" aria-labelledby="stop-8">
+            <div class="stop__paper" id="stop-8">
+              <span class="stop__no">08</span>
+              <span class="stop__time">6:00 AM</span>
+              <h3 class="stop__title">WALK OUT FREE</h3>
+              <p class="stop__line">Lighter than you walked in.</p>
+            </div>
+          </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE LAST EDITION ============
+       js/edition.js drops the prints in, opens them, and runs the video. -->
+  <section class="edition" id="last-edition" aria-labelledby="edition-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="edition__in">
+      <h2 class="edition__title" id="edition-title">The Last Edition</h2>
+      <div class="wall">
+        <div class="print print--video">
+          <div class="print__in">
+            <video class="print__photo" src="assets/video/lockup.mp4" poster="assets/img/last-edition/video-poster.webp" width="608" height="1080" preload="none" loop playsinline controls aria-label="Highlights video of the last Lockup Masjid"></video>
+          </div>
+        </div>
+        <ul class="wall__photos" role="list">
+          <li class="print print--1">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/01-full-house.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/01-full-house-900.webp" width="900" height="636" alt="Hundreds of young men sitting in the masjid hall, facing a speaker on a big screen" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">full house</span>
+            </button>
+          </li>
+          <li class="print print--2">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/02-listening.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/02-listening-900.webp" width="900" height="506" alt="A young man sitting on the floor, looking up and listening closely" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">when the talk is about YOU</span>
+            </button>
+          </li>
+          <li class="print print--3">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/03-quiz.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/03-quiz-900.webp" width="900" height="506" alt="The crowd facing a big screen of quiz scores while the host speaks into a microphone" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">everyone's suddenly competitive</span>
+            </button>
+          </li>
+          <li class="print print--4">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/04-quiz-laugh.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/04-quiz-laugh-900.webp" width="900" height="506" alt="A young man in glasses laughing at the phone in his hand" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">quiz got personal</span>
+            </button>
+          </li>
+          <li class="print print--5">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/05-dinner.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/05-dinner-900.webp" width="900" height="506" alt="Hands serving food from steel trays, one wearing a red LOCKED wristband" loading="lazy" decoding="async">
+                <img src="assets/img/last-edition/05-dinner-band.webp" width="900" height="506" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">locked in. on the biryani.</span>
+            </button>
+          </li>
+          <li class="print print--6">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/06-circle.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/06-circle-900.webp" width="900" height="506" alt="A small group sitting close around an instructor as he talks" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">the talk after the talk</span>
+            </button>
+          </li>
+          <li class="print print--7">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/07-salah.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/07-salah-900.webp" width="900" height="506" alt="A row of men standing in prayer in a dimly lit hall" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">and then it got quiet</span>
+            </button>
+          </li>
+          <li class="print print--8">
+            <button class="print__in" type="button" aria-haspopup="dialog" data-full="assets/img/last-edition/08-team.jpg">
+              <span class="print__photo">
+                <img src="assets/img/last-edition/08-team-900.webp" width="900" height="506" alt="A Youth Club team member seen from behind, the club logo on his vest, watching over the crowd" loading="lazy" decoding="async">
+              </span>
+              <span class="print__note">the team behind the night</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <a class="button button--red edition__cta" href="#register">I'm not missing this one</a>
+    </div>
+    <dialog class="viewer" aria-labelledby="viewer-note">
+      <div class="viewer__print">
+        <img class="viewer__photo" alt="">
+        <p class="viewer__note" id="viewer-note"></p>
+        <button class="viewer__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- ============ THE INSTRUCTORS ============
+       js/crew.js runs the arrival, the taps, the padlock and the vibe check circle. -->
+  <section class="crew" id="instructors" aria-labelledby="crew-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="crew__in">
+      <h2 class="crew__title" id="crew-title">The instructors</h2>
+      <p class="crew__line">You can ask them anything. Seriously.</p>
+
+      <!-- ********** INSTRUCTOR DETAILS: EDIT HERE **********
+           One <li> per person:
+             photo  a cut-out in assets/img/, 600 x 672, transparent background. No photo yet? Keep the grey <svg>.
+                    To make it turn to colour, use a COLOUR photo and add  class="is-colour"  to the <img>.
+                    The page shows it in black and white until the cursor is on it, or it is tapped.
+             name   inside <button>
+             talk   inside card__talk. Leave it empty and it stays hidden.
+             line   inside card__line. Leave it empty and it stays hidden.
+           When a talk has the same title as one in "The talks" and it matches his vibe check, the card is circled in red.
+           If the wording differs, add  data-topic="obsession"  (or desires, dopamine, validation) to the <li>.
+
+           REVEALING A GUEST: copy one <li class="card"> per guest, fill it in, and write  <li class="card" data-locked>.
+           It arrives behind a yellow padlock that clicks open by itself. Then delete the guest card at the end. -->
+      <ul class="crew__cards" role="list">
+        <li class="card">
+          <div class="card__photo" aria-hidden="true"><img src="assets/img/instructor-muhammad-ali.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="card__name"><button type="button" aria-pressed="false">Muhammad Ali</button></h3>
+          <p class="card__talk"></p>
+          <p class="card__line"></p>
+        </li>
+
+        <li class="card">
+          <div class="card__photo" aria-hidden="true"><img src="assets/img/instructor-ahmed-khan.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="card__name"><button type="button" aria-pressed="false">Ahmed Khan</button></h3>
+          <p class="card__talk"></p>
+          <p class="card__line"></p>
+        </li>
+
+        <li class="card">
+          <div class="card__photo" aria-hidden="true"><img src="assets/img/instructor-raja-zia-ul-haq.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="card__name"><button type="button" aria-pressed="false">Raja Zia ul Haq</button></h3>
+          <p class="card__talk"></p>
+          <p class="card__line"></p>
+        </li>
+
+        <li class="card">
+          <div class="card__photo" aria-hidden="true"><img src="assets/img/instructor-ali-ahmed-saeed.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="card__name"><button type="button" aria-pressed="false">Ali Ahmed Saeed</button></h3>
+          <p class="card__talk"></p>
+          <p class="card__line"></p>
+        </li>
+
+        <li class="card">
+          <div class="card__photo" aria-hidden="true"><img class="is-colour" src="assets/img/instructor-mutee-ur-rehman.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="card__name"><button type="button" aria-pressed="false">Dr. Mutee ur Rehman</button></h3>
+          <p class="card__talk"></p>
+          <p class="card__line"></p>
+        </li>
+
+        <li class="card card--guest">
+          <div class="card__photo" aria-hidden="true"><span class="pad"><i></i><i></i></span><img class="card__warning" src="assets/img/warning.webp" width="360" height="338" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="card__name"><button type="button">+3 special guests</button></h3>
+          <p class="card__talk">Still locked</p>
+        </li>
+      </ul>
+      <!-- ********** END OF INSTRUCTOR DETAILS ********** -->
+
+      <a class="button button--red crew__cta" href="#register">I've got questions</a>
+    </div>
+  </section>
+
+  <!-- ============ FAQS ============
+       js/faq.js opens the rows and turns the instructor cards into this sheet. -->
+  <section class="faq" id="faqs" aria-labelledby="faq-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="faq__in">
+      <h2 class="faq__title" id="faq-title">FAQs</h2>
+      <ul class="faq__sheet" role="list">
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-1"><span>How do I register?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-1"><div><p>Tap any register button, fill the form, and you're done.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-2"><span>Who can come?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-2"><div><p>Boys, 14 to 24. You don't have to be religious. Just show up.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-3"><span>When and where exactly?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-3"><div><p>Saturday 16 January, 7 PM to Sunday 17 January, 6 AM. Bahria Grand Mosque, Lahore.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-4"><span>How much is it?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-4"><div><p>PKR 1400. PKR 900 for early bird or groups.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-5"><span>Is food included?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-5"><div><p>Yes. Dinner and refreshments are on us.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-6"><span>Do I have to stay the whole night?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-6"><div><p>That's the plan. The best parts happen after midnight. But we don't stop anyone if they wish to leave.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-7"><span>Can I come with friends?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-7"><div><p>Please do. Groups get the PKR 900 price.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-8"><span class="faq__else">Something else?<svg class="faq__ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8C72 1 150 0 184 9c14 8 14 32 2 42C150 60 52 60 14 52 1 42 2 18 16 10 40 2 88 3 118 5M24 14C70 5 148 6 180 14"/></svg></span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-8"><div><p>WhatsApp us on <a href="https://wa.me/923094923923" target="_blank" rel="noopener">0309 4923 923</a>.</p></div></div>
+        </li>
+      </ul>
+      <a class="button button--red faq__cta" href="#register">Okay, I'm in</a>
+    </div>
+  </section>
+
+  <!-- ============ REGISTER ============
+       The form lives on Tally: edit it at tally.so. js/register.js loads it, tears the ticket off the
+       FAQ sheet, and stamps LOCKED IN once Tally says the form was submitted. Nothing he types is read. -->
+  <section class="reg" id="register" aria-labelledby="reg-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="reg__in">
+      <h2 class="reg__title" id="reg-title">Get your ticket</h2>
+      <p class="reg__line">Bring the friend you just thought of.</p>
+
+      <div class="ticket">
+        <div class="ticket__paper" aria-hidden="true"><i class="ticket__sheet"></i><i class="ticket__perf"></i></div>
+        <div class="ticket__tapes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="ticket__stub">
+          <div class="ticket__stay">
+            <dl class="prices">
+              <div><dt>Full ticket</dt><dd><small>PKR</small> 1400</dd></div>
+              <div><dt>Early bird</dt><dd><small>PKR</small> 900</dd></div>
+              <div><dt>Group</dt><dd><small>PKR</small> 900</dd></div>
+            </dl>
+            <div class="ticket__stamp" role="status"></div>
+          </div>
+        </div>
+        <div class="ticket__main">
+          <iframe data-tally-src="https://tally.so/embed/7XZ5q6?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0" title="LOCKUP MASJID | ENSLAVED"></iframe>
+          <noscript><iframe src="https://tally.so/embed/7XZ5q6?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" width="100%" height="1500" frameborder="0" title="LOCKUP MASJID | ENSLAVED"></iframe></noscript>
+        </div>
+      </div>
+
+      <p class="reg__help">Stuck? WhatsApp us on <a href="https://wa.me/923094923923" target="_blank" rel="noopener">0309 4923 923</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============
+     js/footer.js pulls the tape across, writes the lines and raises the masjid as he scrolls down to it. -->
+<footer class="foot">
+  <div class="torn" aria-hidden="true"></div>
+  <div class="foot__tape" aria-hidden="true"><i></i></div>
+  <div class="foot__in">
+    <div class="foot__say">
+      <p class="foot__one"><span class="foot__count">8 out of 10<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 7C104 0 172 1 190 18c14 16-14 32-60 37C82 60 18 57 8 37 0 18 40 5 96 3c34-1 66 2 84 9"/></svg></span> boys go through at least one of these issues.</p>
+      <p class="foot__two">And most of them will never tell anyone.</p>
+      <p class="foot__big">You don't have to either.</p>
+      <p class="foot__last">Just show up.</p>
+    </div>
+
+    <div class="foot__info">
+      <address class="foot__event">
+        <strong>LOCKUP MASJID</strong>
+        <span>Sat 16 Jan, 7 PM to Sun 17 Jan, 6 AM</span>
+        <span>Bahria Grand Mosque, Lahore</span>
+      </address>
+      <ul class="foot__links" role="list">
+        <li><a href="https://wa.me/923094923923" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bahria+Grand+Mosque+Lahore" target="_blank" rel="noopener">Get directions</a></li>
+
+        <!-- INSTAGRAM LINK: change the address here -->
+        <li><a href="https://www.instagram.com/yclahore" target="_blank" rel="noopener">Instagram</a></li>
+
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+
+    <p class="foot__copy"><img src="assets/img/yc-logo.webp" width="182" height="200" alt="Youth Club" loading="lazy"> <span>© 2027 Youth Club Lahore. All rights reserved.</span></p>
+  </div>
+  <div class="foot__masjid"><img src="assets/img/masjid-large.webp" width="2000" height="956" alt="" loading="lazy" decoding="async"></div>
+</footer>
+
+<script src="js/hero.js" defer></script>
+<script src="js/scroll.js" defer></script>
+<script src="js/vibe.js" defer></script>
+<script src="js/talks.js" defer></script>
+<script src="js/timeline.js" defer></script>
+<script src="js/seams.js" defer></script>
+<script src="js/edition.js" defer></script>
+<script src="js/crew.js" defer></script>
+<script src="js/faq.js" defer></script>
+<script src="js/register.js" defer></script>
+<script src="js/footer.js" defer></script>
+</body>
+</html>
