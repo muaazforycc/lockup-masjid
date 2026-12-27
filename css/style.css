@@ -1532,3 +1532,6 @@ main:not(.is-live) .details__sheet { padding-top: var(--sl); clip-path: polygon(
 .chat.is-tucked { visibility: hidden; opacity: 0; transform: scale(.6); transition: transform .18s, opacity .18s, visibility 0s .18s; }
 .opening .chat { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .chat, .chat.is-tucked { transition: none; } }
+
+/* until the top of the page has loaded (js/hero.js), artwork further down is not fetched */
+.later :is(.chain i, .seam__half i, .pad i, .foot__theme) { background-image: none; }
