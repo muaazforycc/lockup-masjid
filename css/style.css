@@ -33,7 +33,7 @@
 }
 
 /* The charcoal sections */
-.details, .talks, .edition, .faq, .reg, .foot__band {
+.details, .talks, .edition, .parents, .faq, .foot__band {
   --bg: var(--char);
   --ink: var(--paper);
   --title: var(--paper);
@@ -1201,11 +1201,10 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
 @media (prefers-reduced-motion: reduce) { .card, .pad i, .card__cover { transition: none; } }
 
 /* ================= FAQS =================
-   js/faq.js flips the instructor cards over and lays them down as this sheet. Without it every answer is open. */
-.crew__cards.is-away { opacity: 0; }
+   js/faq.js slides the sheet up, draws its lines and stamps the questions in. Without it every answer is open. */
 .faq {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   isolation: isolate;
   overflow-x: clip;
   min-height: 100vh;
@@ -1290,14 +1289,7 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
 .faq__ring path { fill: none; stroke: var(--gold); stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .faq__cta { display: flex; width: fit-content; min-height: 60px; margin: clamp(36px, 3.6vw, 56px) auto 0; font-size: 1.05rem; }
 
-.faq__cta:focus-visible, .reg :focus-visible { outline-color: var(--gold); }
-
-/* copies of the instructor cards while they turn over */
-.turn { position: fixed; inset: 0; z-index: 5; overflow: hidden; visibility: hidden; pointer-events: none; color: var(--char); text-align: center; }
-.turn__card { position: absolute; top: 0; left: 0; will-change: transform; }
-.turn__card .card { position: absolute; inset: 0; rotate: none; scale: none; transition: none; }
-.turn__back { position: absolute; inset: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath fill='%23edeae4' d='M0 0h26v1H1v25H0z'/%3E%3C/svg%3E"); }
-.turn__back::before { content: ""; position: absolute; inset: 7px -6px -7px 6px; z-index: -1; background: var(--shade); opacity: var(--lift, 1); }
+.faq__cta:focus-visible { outline-color: var(--gold); }
 
 @media (max-width: 700px) { .faq__cta { width: auto; } }
 @media (prefers-reduced-motion: reduce) { .faq__a, .is-open > .faq__a, .faq__plus, .faq__plus::before, .faq__plus::after { transition: none; } }
@@ -1308,10 +1300,10 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
 
 /* ================= REGISTER =================
    The form itself is never moved, tilted or covered: only .ticket__paper behind it is.
-   js/register.js tears that paper off the FAQ sheet. Without it the ticket is simply there. */
+   js/register.js tears that paper off the bottom of the page above, below the letter. Without it the ticket is simply there. */
 .reg {
   position: relative;
-  z-index: 5;
+  z-index: 4;
   overflow-x: clip;
   min-height: 100vh;
   margin-top: calc(var(--sl) * -1);
@@ -1334,10 +1326,11 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
   mask: url("../assets/img/ink.webp") 0 0 / 420px;
   font-family: var(--head);
 }
-.reg__line { position: relative; margin: clamp(10px, 1vw, 16px) 0 0; font-size: clamp(1rem, 1.5vw, 1.375rem); line-height: 1.35; text-align: center; rotate: -1deg; color: var(--gold); }
+.reg__line { position: relative; margin: clamp(10px, 1vw, 16px) 0 0; font-size: clamp(1rem, 1.5vw, 1.375rem); line-height: 1.35; text-align: center; rotate: -1deg; }
 
 .ticket {
   --stub: 236px;
+  --cast: #979592;                                 /* its shadow on the grid paper */
   position: relative;
   display: grid;
   grid-template-columns: var(--stub) minmax(0, 1fr);
@@ -1345,23 +1338,21 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
   color: var(--char);
 }
 .ticket__paper { position: absolute; inset: 0; transform-origin: 0 0; rotate: .35deg; }
-.ticket__paper::before { content: ""; position: absolute; inset: 7px -6px -7px 6px; background: var(--shade); }
-.ticket__sheet { position: absolute; inset: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath fill='%23edeae4' d='M0 0h26v1H1v25H0z'/%3E%3C/svg%3E"); }
-.ticket__sheet::before, .ticket__sheet::after {    /* perforated top and bottom edges: little bites in the page's charcoal */
-  --bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Ccircle cx='9' cy='7' r='5' fill='%232e2e2e'/%3E%3C/svg%3E");
+.ticket__paper::before { content: ""; position: absolute; inset: 9px -8px -9px 8px; background: var(--cast); }
+.ticket__sheet { position: absolute; inset: 0; border: 3px solid var(--char); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath fill='%23edeae4' d='M0 0h26v1H1v25H0z'/%3E%3C/svg%3E"); }
+.ticket__sheet::before, .ticket__sheet::after {    /* perforated top and bottom edges: little bites, outlined like the border */
   content: "";
   position: absolute;
-  inset: -7px 0 auto;
-  height: 14px;
-  background: var(--bite) 50% 0 / 18px 14px round no-repeat;
-  background-repeat: round no-repeat;
+  inset: -3px 8px auto;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath fill='%23fdfaf5' d='M4 0h12a6 6 0 0 1-12 0z'/%3E%3Cpath fill='none' stroke='%232e2e2e' stroke-width='3' d='M4 0a6 6 0 0 0 12 0'/%3E%3C/svg%3E") 50% 0 / 20px 10px round no-repeat;
 }
-.ticket__sheet::after { inset: auto 0 -7px; }
+.ticket__sheet::after { inset: auto 8px -3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath fill='%23979592' d='M4 0h12a6 6 0 0 1-12 0z'/%3E%3Cpath fill='none' stroke='%232e2e2e' stroke-width='3' d='M4 0a6 6 0 0 0 12 0'/%3E%3C/svg%3E"); transform: scaleY(-1); }
 /* where the stub tears off: a dashed line with a notch bitten out at each end */
 .ticket__perf { position: absolute; top: 24px; bottom: 24px; left: calc(var(--stub) - 2px); border-left: 4px dashed var(--char); }
-.ticket__perf::before, .ticket__perf::after { content: ""; position: absolute; left: -20px; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); }
-.ticket__perf::before { top: -42px; }
-.ticket__perf::after { bottom: -46px; }
+.ticket__perf::before, .ticket__perf::after { content: ""; position: absolute; left: -20px; width: 36px; height: 36px; border: 3px solid var(--char); border-radius: 50%; background: var(--bg); }
+.ticket__perf::before { top: -42px; clip-path: inset(50% 0 0); }
+.ticket__perf::after { bottom: -42px; background: var(--cast); clip-path: inset(0 0 50%); }
 .ticket__tapes { position: absolute; inset: 0; pointer-events: none; }
 .ticket__tapes i {
   position: absolute;
@@ -1409,12 +1400,12 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
 .ticket__main iframe { display: block; width: 100%; border: 0; }
 .ticket.is-landing .ticket__main { visibility: hidden; }
 .reg__help { position: relative; margin: clamp(30px, 3vw, 44px) 0 0; font-size: 1rem; font-weight: 400; text-align: center; }
-.reg__help a { color: var(--gold); font-weight: 700; white-space: nowrap; text-underline-offset: .2em; }
+.reg__help a { color: var(--poster-red); font-weight: 700; white-space: nowrap; text-underline-offset: .2em; }
 .reg__help a:focus-visible { outline: 3px solid var(--char); outline-offset: 3px; }
 
-/* where the ticket was torn off the bottom of the page above: a charcoal gap with a perforated top edge */
-.reg__gap { position: absolute; z-index: 0; visibility: hidden; background: var(--char); }
-.ticket__rip { position: absolute; inset: -2px 0 auto; border-top: 4px dashed var(--char); }
+/* where the ticket was torn off the charcoal page above: this section's paper shows through, with a perforated top edge */
+.reg__gap { position: absolute; z-index: 0; visibility: hidden; background: var(--bg); }
+.ticket__rip { position: absolute; inset: 0 0 auto; border-top: 4px dashed var(--char); }
 
 @media (max-width: 760px) {
   .reg { padding-right: 6px; padding-left: 6px; }
@@ -1422,8 +1413,8 @@ video.print__photo { height: auto; aspect-ratio: 608 / 1080; object-fit: contain
   .ticket__paper { rotate: .15deg; }
   .ticket__perf { inset: calc(var(--stub) - 2px) 22px auto; border: 0; border-top: 4px dashed var(--char); }
   .ticket__perf::before, .ticket__perf::after { top: -18px; bottom: auto; width: 30px; height: 30px; }
-  .ticket__perf::before { left: -39px; }
-  .ticket__perf::after { left: auto; right: -39px; }
+  .ticket__perf::before { left: -37px; clip-path: inset(0 0 0 50%); }
+  .ticket__perf::after { left: auto; right: -37px; clip-path: inset(0 50% 0 0); }
   .ticket__tapes i { left: -16px; top: -6px; }
   .ticket__tapes i:nth-child(even) { right: -16px; }
   .ticket__tapes i:nth-child(n+3) { bottom: -6px; }
@@ -1449,8 +1440,8 @@ main:not(.is-live) .details__sheet { padding-top: var(--sl); clip-path: polygon(
 }
 
 /* ================= INFORMATION FOR PARENTS =================
-   Deliberately plain: a letter lying straight on the grid paper. js/parents.js only lets it settle into place. */
-.parents { position: relative; z-index: 4; overflow-x: clip; margin-top: calc(var(--sl) * -1); padding: calc(var(--sl) + clamp(44px, 5vw, 76px)) clamp(12px, 4.4vw, 84px) calc(var(--sl) + clamp(104px, 9vw, 136px)); color: var(--char); }
+   Deliberately plain: a letter lying straight on the charcoal. js/parents.js only lets it settle into place. */
+.parents { position: relative; z-index: 3; overflow-x: clip; margin-top: calc(var(--sl) * -1); padding: calc(var(--sl) + clamp(44px, 5vw, 76px)) clamp(12px, 4.4vw, 84px) calc(var(--sl) + clamp(104px, 9vw, 136px)); color: var(--char); }
 .letter { position: relative; max-width: 1040px; margin: 0 auto; padding: clamp(28px, 4.4vw, 64px) clamp(20px, 5vw, 72px) clamp(32px, 4.4vw, 60px); background: var(--paper); border: 1px solid var(--char); }
 .letter__logo { width: auto; height: clamp(60px, 5.4vw, 76px); }
 .letter__title { margin: 22px 0 0; font-family: var(--head); font-size: clamp(2.75rem, 5.2vw, 4.25rem); font-weight: 800; line-height: 1.04; word-spacing: .06em; text-wrap: balance; }
