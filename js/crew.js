@@ -108,7 +108,7 @@
     var busy = v > 0 && v < 1, big = cards[0].offsetWidth;
     var flying = v > 0 && v < SWAP + 0.03;
 
-    flight.style.visibility = flying ? 'visible' : '';
+    if (flight) flight.style.visibility = flying ? 'visible' : '';
     if (v > 0) prints.concat(film).forEach(function (p) { p.classList.add('is-down'); });      // their first drop is over for good
     prints.forEach(function (p) { p.style.opacity = busy ? 0 : ''; });
     film.style.opacity = busy ? (1 - part(v, 0.03, 0.26)).toFixed(3) : '';
@@ -159,8 +159,10 @@
   }
   var lastY = -1;
   function moved() { var y = window.scrollY, m = y !== lastY; lastY = y; return m; }
+  function close() { return wall.getBoundingClientRect().top < window.innerHeight * 2.5; }
   function wake() {
     if (!live || frame) return;
+    if (!flight && close()) { build(); measure(); }      // the photos are not fetched until he is getting near them
     var to = goal();
     if (to === now && (to === 0 || to === 1)) return;
     if (now <= 0 || now >= 1) measure();         // sections above may have opened or closed since
@@ -170,8 +172,8 @@
   function setup() {
     live = !calm.matches;
     cancelAnimationFrame(frame); frame = 0;
-    if (live) { build(); measure(); now = goal(); paint(); }
-    else if (flight) { now = 1; paint(); }
+    if (live) { if (close()) build(); measure(); now = goal(); paint(); }
+    else if (now >= 0) { now = 1; paint(); }
     else reveal();
   }
   setup();

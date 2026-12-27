@@ -1,6 +1,16 @@
 // Plays the hero's opening once per visit. The finished hero is plain CSS, so if this
 // file never runs the page head removes the "opening" class by itself.
 document.addEventListener('touchstart', function () {}, { passive: true });      // lets iPhones show the button being pressed
+// Artwork further down the page loads once the top is drawn, he starts scrolling, or 4 seconds pass.
+(function () {
+  var root = document.documentElement, go = function () { root.classList.remove('later'); };
+  var top = Array.prototype.map.call(document.querySelectorAll('.title__art, .lock img, .hero__masjid'), function (i) {
+    return i.complete ? 0 : new Promise(function (done) { i.addEventListener('load', done); i.addEventListener('error', done); });
+  });
+  Promise.all(top).then(go);
+  setTimeout(go, 4000);
+  window.addEventListener('scroll', go, { once: true, passive: true });
+})();
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('opening')) return;

@@ -54,6 +54,11 @@
     if (!onScreen || away) video.pause();
     else if (!calm.matches) play();
   }
+  function dress() { video.poster = video.getAttribute('data-poster'); }     // its still picture, fetched when he is getting close
+  if (window.IntersectionObserver) {
+    var near = new IntersectionObserver(function (entries) { if (entries.some(function (e) { return e.isIntersecting; })) { near.disconnect(); dress(); } }, { rootMargin: '1500px 0px' });
+    near.observe(video);
+  } else dress();
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (entries) { onScreen = entries[entries.length - 1].isIntersecting; update(); }, { threshold: 0.25 }).observe(video);
   }
