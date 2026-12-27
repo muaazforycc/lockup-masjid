@@ -19,10 +19,11 @@
   <link rel="icon" href="assets/img/yc-logo.webp" type="image/webp">
   <link rel="preload" href="assets/fonts/unbounded-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/title-2-2000.webp" as="image" type="image/webp" imagesrcset="assets/img/title-2-1100.webp 1100w, assets/img/title-2-2000.webp 2000w" imagesizes="(max-aspect-ratio: 1/1) 100vw, 60vw" fetchpriority="high">
-  <link rel="preload" href="assets/img/masjid-large.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="preload" href="assets/img/hero-lock-body.webp" as="image" type="image/webp">
-  <link rel="preload" href="assets/img/hero-lock-shackle.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/img/title-2-2000.webp" as="image" type="image/webp" imagesrcset="assets/img/title-2-960.webp 960w, assets/img/title-2-1100.webp 1100w, assets/img/title-2-2000.webp 2000w" imagesizes="(max-width: 600px) 82vw, (max-aspect-ratio: 1/1) 100vw, 60vw" fetchpriority="high">
+  <link rel="preload" href="assets/img/masjid-phone.webp" as="image" type="image/webp" media="(max-width: 600px) and (max-aspect-ratio: 3/5)" fetchpriority="high">
+  <link rel="preload" href="assets/img/masjid-large.webp" as="image" type="image/webp" media="not all and (max-width: 600px) and (max-aspect-ratio: 3/5)" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-lock-body.webp" as="image" type="image/webp" imagesrcset="assets/img/hero-lock-body-300.webp 300w, assets/img/hero-lock-body.webp 433w" imagesizes="(max-width: 600px) 23vw, 15vw">
+  <link rel="preload" href="assets/img/hero-lock-shackle.webp" as="image" type="image/webp" imagesrcset="assets/img/hero-lock-shackle-300.webp 300w, assets/img/hero-lock-shackle.webp 433w" imagesizes="(max-width: 600px) 23vw, 15vw">
   <script>
     /* Opening animation: once per visit, never with reduced motion. If anything fails the hero simply shows. */
     try {
@@ -31,6 +32,8 @@
         setTimeout(function () { document.documentElement.classList.remove('opening', 'is-go'); }, 6000);
       }
     } catch (e) {}
+    /* Artwork further down waits until the top has loaded: see the end of js/hero.js */
+    document.documentElement.classList.add('later');
   </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -49,14 +52,14 @@
         <img class="hero__logo" src="assets/img/yc-logo.webp" width="182" height="200" alt="Youth Club">
         <h1 class="title" id="hero-title">
           <span class="title__text">Lockup Masjid</span>
-          <img class="title__art" src="assets/img/title-2-2000.webp" srcset="assets/img/title-2-1100.webp 1100w, assets/img/title-2-2000.webp 2000w" sizes="(max-aspect-ratio: 1/1) 100vw, 60vw" width="2000" height="1256" alt="" fetchpriority="high">
-          <span class="lock"><img class="lock__shackle" src="assets/img/hero-lock-shackle.webp" width="433" height="672" alt=""><img class="lock__body" src="assets/img/hero-lock-body.webp" width="433" height="672" alt=""></span>
+          <img class="title__art" src="assets/img/title-2-2000.webp" srcset="assets/img/title-2-960.webp 960w, assets/img/title-2-1100.webp 1100w, assets/img/title-2-2000.webp 2000w" sizes="(max-width: 600px) 82vw, (max-aspect-ratio: 1/1) 100vw, 60vw" width="2000" height="1256" alt="" fetchpriority="high">
+          <span class="lock"><img class="lock__shackle" src="assets/img/hero-lock-shackle.webp" srcset="assets/img/hero-lock-shackle-300.webp 300w, assets/img/hero-lock-shackle.webp 433w" sizes="(max-width: 600px) 23vw, 15vw" width="433" height="672" alt=""><img class="lock__body" src="assets/img/hero-lock-body.webp" srcset="assets/img/hero-lock-body-300.webp 300w, assets/img/hero-lock-body.webp 433w" sizes="(max-width: 600px) 23vw, 15vw" width="433" height="672" alt=""></span>
         </h1>
         <p class="hero__theme"><span>THEME THIS TIME: <b>ENSLAVED!</b></span></p>
         <a class="button hero__cta" href="#register"><svg viewBox="0 0 24 28" aria-hidden="true"><path class="bow" d="M6.5 14V8.5a5.5 5.5 0 0 1 11 0V14"/><path d="M2 12.5h20V27H2z"/><path fill="#fcc010" d="M12 16.6a2.1 2.1 0 0 1 1.2 3.8l.7 3.4h-3.8l.7-3.4a2.1 2.1 0 0 1 1.2-3.8z"/></svg>Lock me in</a>
       </div>
 
-      <img class="hero__masjid" src="assets/img/masjid-large.webp" width="2000" height="956" alt="Bahria Grand Jamia Mosque, Lahore" fetchpriority="high">
+      <picture><source media="(max-width: 600px) and (max-aspect-ratio: 3/5)" srcset="assets/img/masjid-phone.webp" width="1600" height="765"><img class="hero__masjid" src="assets/img/masjid-large.webp" width="2000" height="956" alt="Bahria Grand Jamia Mosque, Lahore" fetchpriority="high"></picture>
     </div>
   </section>
 
@@ -347,7 +350,7 @@
       <div class="wall">
         <div class="print print--video">
           <div class="print__in">
-            <video class="print__photo" src="assets/video/lockup.mp4" poster="assets/img/last-edition/video-poster.webp" width="608" height="1080" preload="none" loop playsinline controls aria-label="Highlights video of the last Lockup Masjid"></video>
+            <video class="print__photo" src="assets/video/lockup.mp4" data-poster="assets/img/last-edition/video-poster.webp" width="608" height="1080" preload="none" loop playsinline controls aria-label="Highlights video of the last Lockup Masjid"></video>
           </div>
         </div>
         <ul class="wall__photos" role="list">
