@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex">
   <title>Lockup Masjid</title>
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#fdfaf5">
   <link rel="icon" href="assets/img/yc-logo.webp" type="image/webp">
   <link rel="preload" href="assets/fonts/unbounded-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -487,50 +487,6 @@
     </div>
   </section>
 
-  <!-- ============ FAQS ============
-       js/faq.js opens the rows and turns the instructor cards into this sheet. -->
-  <section class="faq" id="faqs" aria-labelledby="faq-title">
-    <div class="torn" aria-hidden="true"></div>
-    <div class="faq__in">
-      <h2 class="faq__title" id="faq-title">FAQs</h2>
-      <ul class="faq__sheet" role="list">
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-1"><span>How do I register?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-1"><div><p>Tap any register button, fill the form, and you're done.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-2"><span>Who can come?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-2"><div><p>Boys, 14 to 24. You don't have to be religious. Just show up.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-3"><span>When and where exactly?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-3"><div><p>Saturday 16 January, 7 PM to Sunday 17 January, 6 AM. Bahria Grand Mosque, Lahore.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-4"><span>How much is it?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-4"><div><p>PKR 1600. PKR 1100 for early bird or groups.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-5"><span>Is food included?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-5"><div><p>Yes. Dinner and refreshments are on us.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-6"><span>Do I have to stay the whole night?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-6"><div><p>That's the plan. The best parts happen after midnight. But we don't stop anyone if they wish to leave. Under 18? We'll need your parent's okay first.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-7"><span>Can I come with friends?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-7"><div><p>Please do. Groups get the PKR 1100 price.</p></div></div>
-        </li>
-        <li class="faq__row">
-          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-8"><span class="faq__else">Something else?<svg class="faq__ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8C72 1 150 0 184 9c14 8 14 32 2 42C150 60 52 60 14 52 1 42 2 18 16 10 40 2 88 3 118 5M24 14C70 5 148 6 180 14"/></svg></span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-8"><div><p>WhatsApp us on <a href="https://wa.me/923094923923" target="_blank" rel="noopener">0309 4923 923</a>.</p></div></div>
-        </li>
-      </ul>
-      <a class="button button--red faq__cta" href="#register">Okay, I'm in</a>
-    </div>
-  </section>
-
   <!-- ============ INFORMATION FOR PARENTS ============
        For parents: plain and formal on purpose. js/parents.js lets the letter settle into place, nothing else. -->
   <section class="parents" id="parents" aria-labelledby="parents-title">
@@ -550,7 +506,7 @@
         </div>
         <div>
           <h3>What will be discussed</h3>
-          <p>The talks address challenges many young men face today: excessive phone use, the need for approval, unhealthy relationships, and pornography and other harmful online content. Each talk covers the consequences and practical steps for change.</p>
+          <p>The talks address challenges many young men face today: excessive phone use, the need for approval, unhealthy relationships, and harmful or inappropriate online content. Each talk covers the consequences and practical steps for change.</p>
         </div>
         <div>
           <h3>Supervision</h3>
@@ -603,6 +559,50 @@
       </div>
 
       <p class="reg__help">Stuck? WhatsApp us on <a href="https://wa.me/923094923923" target="_blank" rel="noopener">0309 4923 923</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQS ============
+       js/faq.js opens the rows and slides the sheet up, then draws its lines and stamps the questions in. -->
+  <section class="faq" id="faqs" aria-labelledby="faq-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="faq__in">
+      <h2 class="faq__title" id="faq-title">FAQs</h2>
+      <ul class="faq__sheet" role="list">
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-1"><span>How do I register?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-1"><div><p>Tap any register button, fill the form, and you're done.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-2"><span>Who can come?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-2"><div><p>Boys, 14 to 24. You don't have to be religious. Just show up.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-3"><span>When and where exactly?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-3"><div><p>Saturday 16 January, 7 PM to Sunday 17 January, 6 AM. Bahria Grand Mosque, Lahore.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-4"><span>How much is it?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-4"><div><p>PKR 1600. PKR 1100 for early bird or groups.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-5"><span>Is food included?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-5"><div><p>Yes. Dinner and refreshments are on us.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-6"><span>Do I have to stay the whole night?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-6"><div><p>That's the plan. The best parts happen after midnight. But we don't stop anyone if they wish to leave. Under 18? We'll need your parent's okay first.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-7"><span>Can I come with friends?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-7"><div><p>Please do. Groups get the PKR 1100 price.</p></div></div>
+        </li>
+        <li class="faq__row">
+          <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-8"><span class="faq__else">Something else?<svg class="faq__ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8C72 1 150 0 184 9c14 8 14 32 2 42C150 60 52 60 14 52 1 42 2 18 16 10 40 2 88 3 118 5M24 14C70 5 148 6 180 14"/></svg></span><i class="faq__plus" aria-hidden="true"></i></button></h3>
+          <div class="faq__a" id="faq-8"><div><p>WhatsApp us on <a href="https://wa.me/923094923923" target="_blank" rel="noopener">0309 4923 923</a>.</p></div></div>
+        </li>
+      </ul>
+      <a class="button button--red faq__cta" href="#register">Okay, I'm in</a>
     </div>
   </section>
 
@@ -666,9 +666,9 @@
 <script src="js/seams.js" defer></script>
 <script src="js/edition.js" defer></script>
 <script src="js/crew.js" defer></script>
-<script src="js/faq.js" defer></script>
 <script src="js/parents.js" defer></script>
 <script src="js/register.js" defer></script>
+<script src="js/faq.js" defer></script>
 <script src="js/footer.js" defer></script>
 <script src="js/whatsapp.js" defer></script>
 </body>
