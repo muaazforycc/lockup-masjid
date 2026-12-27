@@ -9,7 +9,7 @@
   var main = $('main'), hero = $('.hero'), stage = $('.hero__stage');
   var masjid = $('.hero__masjid');
   var lock = $('.lock');
-  var stamp = $('.stamp'), facts = all('.fact'), cta = $('.details__cta'), notes = all('.note');
+  var stamp = $('.stamp'), facts = all('.fact'), cta = $('.details__cta'), son = $('.details__son'), notes = all('.note');
 
   // Timeline, in screens of scrolling. COVER is when the tape hides everything
   // and the hero is swapped for Event Details (= --before in the stylesheet).
@@ -128,7 +128,7 @@
       f.style.transform = t < 1 ? 'translateY(' + (-40 * (1 - t)).toFixed(1) + 'px) rotate(' + ((i % 2 ? -11 : 11) * (1 - t)).toFixed(2) + 'deg) scale(' + press(t, 1.45).toFixed(3) + ')' : '';
     });
     var b = part(CTA[0], CTA[1]);
-    cta.style.opacity = b < 1 ? b : '';
+    cta.style.opacity = son.style.opacity = b < 1 ? b : '';
 
     // Notes write themselves in
     words.forEach(function (ws, i) {

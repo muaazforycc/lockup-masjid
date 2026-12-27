@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lockup Masjid</title>
   <meta name="robots" content="noindex">
+  <title>Lockup Masjid</title>
   <meta name="theme-color" content="#fdfaf5">
   <link rel="icon" href="assets/img/yc-logo.webp" type="image/webp">
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/title-2-2000.webp" as="image" type="image/webp" imagesrcset="assets/img/title-2-1100.webp 1100w, assets/img/title-2-2000.webp 2000w" imagesizes="(max-aspect-ratio: 1/1) 100vw, 60vw" fetchpriority="high">
   <link rel="preload" href="assets/img/masjid-large.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="assets/img/hero-lock-body.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/img/hero-lock-shackle.webp" as="image" type="image/webp">
@@ -36,20 +37,13 @@
 
       <div class="hero__top">
         <img class="hero__logo" src="assets/img/yc-logo.webp" width="182" height="200" alt="Youth Club">
-        <!-- LOCKUP MASJID: the poster's own lettering, one drawing per letter so each can be stamped -->
-        <h1 class="title" id="hero-title" role="img" aria-label="Lockup Masjid">
+        <h1 class="title" id="hero-title">
+          <span class="title__text">Lockup Masjid</span>
+          <img class="title__art" src="assets/img/title-2-2000.webp" srcset="assets/img/title-2-1100.webp 1100w, assets/img/title-2-2000.webp 2000w" sizes="(max-aspect-ratio: 1/1) 100vw, 60vw" width="2000" height="1256" alt="" fetchpriority="high">
           <span class="lock"><img class="lock__shackle" src="assets/img/hero-lock-shackle.webp" width="433" height="672" alt=""><img class="lock__body" src="assets/img/hero-lock-body.webp" width="433" height="672" alt=""></span>
-          <svg class="title__masjid" viewBox="730 1168 734 416"><path d="M743 1572C743 1567 742 1490 739 1400C737 1310 736 1233 736 1229L736 1221L762 1219C777 1218 789 1217 789 1218C789 1218 792 1237 795 1260C800 1300 815 1408 822 1455C823 1467 825 1475 825 1475C826 1474 827 1464 828 1454C828 1444 831 1412 834 1384C837 1356 841 1306 844 1274C847 1237 850 1214 851 1213C852 1213 904 1208 904 1209C905 1210 912 1552 912 1560L912 1568L894 1569C884 1570 876 1570 876 1570C875 1569 873 1450 871 1379L871 1333L865 1384C862 1412 856 1466 852 1504C848 1541 845 1572 845 1572C844 1573 811 1575 811 1574C810 1574 802 1521 792 1457C782 1392 774 1339 774 1338C774 1338 774 1341 774 1345C775 1358 776 1405 778 1450C780 1540 781 1576 780 1577C780 1577 775 1578 768 1578C762 1579 754 1579 750 1580L743 1580L743 1572ZM922 1566C922 1561 960 1205 961 1205C961 1204 1006 1201 1006 1202C1008 1203 1059 1555 1058 1556C1057 1557 1019 1560 1019 1558C1018 1558 1016 1546 1014 1531L1011 1505L1004 1505C1001 1505 991 1506 983 1507C974 1508 967 1508 967 1508C966 1509 963 1540 962 1553L961 1564L955 1564C952 1565 945 1565 939 1565C933 1566 927 1566 925 1567C923 1567 922 1567 922 1566ZM1094 1555C1076 1550 1066 1538 1062 1517C1061 1510 1058 1426 1059 1425C1060 1425 1097 1422 1097 1423C1097 1423 1098 1441 1098 1462C1099 1504 1100 1509 1105 1513C1113 1520 1129 1516 1133 1505C1135 1499 1133 1435 1130 1426C1128 1419 1122 1412 1099 1387C1056 1340 1057 1342 1056 1279C1055 1245 1055 1240 1057 1232C1063 1205 1081 1191 1114 1190C1146 1188 1161 1200 1166 1230C1167 1237 1169 1309 1168 1310C1168 1311 1132 1313 1132 1313C1131 1312 1131 1296 1130 1277C1129 1239 1129 1236 1123 1232C1118 1229 1107 1230 1103 1233C1096 1238 1095 1247 1097 1296C1098 1321 1098 1321 1121 1345C1173 1402 1173 1401 1174 1477C1174 1518 1172 1528 1159 1540C1147 1553 1115 1560 1094 1555ZM1185 1548C1182 1547 1181 1544 1181 1524L1181 1508L1193 1508C1208 1508 1213 1505 1216 1495C1216 1492 1216 1443 1213 1339C1211 1256 1210 1187 1210 1187C1211 1186 1249 1183 1250 1184C1251 1185 1257 1489 1256 1498C1253 1526 1238 1542 1212 1547C1204 1549 1190 1549 1185 1548ZM1279 1531C1279 1526 1277 1449 1275 1359C1273 1269 1271 1192 1271 1188L1271 1181L1291 1180C1302 1179 1310 1179 1311 1179C1311 1179 1320 1536 1319 1537C1319 1537 1284 1540 1280 1540C1279 1540 1279 1536 1279 1531ZM1343 1535C1343 1534 1341 1462 1339 1376C1337 1289 1336 1209 1335 1197L1335 1177L1368 1175C1415 1171 1427 1174 1439 1190C1450 1206 1450 1202 1453 1333C1456 1491 1457 1487 1449 1503C1439 1524 1424 1530 1379 1533C1366 1534 1353 1535 1350 1535C1345 1536 1343 1536 1343 1535ZM1403 1490C1409 1489 1413 1485 1415 1479C1416 1473 1411 1231 1409 1225C1406 1215 1402 1213 1386 1214L1376 1215L1376 1235C1377 1250 1382 1485 1382 1492C1382 1493 1396 1492 1403 1490ZM998 1468C1005 1468 1006 1468 1005 1465C1004 1462 996 1401 990 1354C985 1314 984 1310 984 1316C983 1320 982 1342 980 1364C978 1386 975 1418 973 1436C972 1453 970 1468 970 1469C970 1471 974 1471 998 1468Z"/></svg>
-          <svg class="title__letter" style="left:-0.183%;width:14.201%;--i:0" viewBox="-4 28 311 1190"><path fill-rule="evenodd" d="M0 672C0 240 0 131 1 131C2 131 33 130 70 128C106 126 138 124 140 124L143 124L143 593L143 1061L145 1061C147 1061 182 1059 225 1057C268 1055 302 1053 303 1053C303 1053 303 1085 303 1125L303 1196L297 1197C293 1197 228 1200 152 1204C75 1208 10 1211 6 1212L0 1212L0 672Z"/></svg>
-          <svg class="title__letter" style="left:14.064%;width:16.484%;--i:1" viewBox="308 28 361 1190"><path fill-rule="evenodd" d="M445 1198C369 1189 327 1146 315 1064C313 1048 312 270 315 251C328 147 391 95 505 95C598 95 648 137 662 226L664 241L664 638C664 1077 665 1040 658 1070C642 1143 595 1185 514 1197C503 1199 456 1200 445 1198ZM501 1054C511 1050 519 1040 521 1026C523 1014 522 264 520 257C515 244 507 239 491 239C471 239 461 247 458 266C455 278 456 1028 458 1036C464 1053 481 1061 501 1054Z"/></svg>
-          <svg class="title__letter" style="left:31.096%;width:15.982%;--i:2" viewBox="681 28 350 1190"><path fill-rule="evenodd" d="M816 1179C741 1169 701 1127 688 1047C686 1028 685 250 688 230C703 127 766 76 878 76C965 76 1011 117 1025 208C1026 218 1026 232 1027 331L1027 443L1024 443C1023 443 996 445 964 446C932 448 904 449 902 449L897 449L897 349C897 244 897 242 892 233C887 223 881 220 866 220C846 220 837 228 833 247C831 257 832 1006 834 1014C837 1029 846 1037 862 1037C881 1037 892 1028 896 1009C897 1004 897 982 897 887L897 770L901 770C904 770 929 768 958 767C988 765 1015 764 1019 764L1027 763L1027 883C1027 955 1027 1009 1026 1017C1018 1115 978 1164 892 1177C874 1180 833 1181 816 1179Z"/></svg>
-          <svg class="title__letter" style="left:47.763%;width:19.452%;--i:3" viewBox="1046 28 426 1190"><clipPath id="cut-k"><path d="M1040 0H1467L1442 104L1443 1000L1448 1040L1462 1085L1480 1118V1200H1040z"/></clipPath><path fill-rule="evenodd" d="M1050 618C1050 186 1050 77 1051 77C1052 77 1083 76 1120 74C1156 72 1188 70 1190 70L1193 70L1193 243C1193 397 1192 455 1190 502L1190 516L1194 495C1205 447 1227 356 1269 194C1297 83 1302 65 1302 65C1302 64 1414 59 1454 57C1460 56 1492 55 1524 53C1556 52 1583 50 1583 50C1584 50 1584 222 1584 508C1584 1000 1584 974 1589 984C1599 1003 1632 1003 1643 983C1649 973 1649 1008 1649 506L1649 47L1651 47C1652 47 1683 45 1718 43C1753 42 1784 40 1787 40L1791 39L1791 509C1790 1028 1791 984 1784 1013C1766 1095 1707 1138 1610 1141C1511 1144 1457 1100 1443 1007C1442 995 1441 975 1441 549L1440 104L1376 325L1311 546L1389 841C1432 1003 1467 1136 1467 1136C1466 1137 1306 1145 1305 1144C1304 1143 1266 986 1243 890C1223 801 1207 728 1196 672C1192 654 1190 640 1189 640C1189 641 1190 649 1190 659C1192 704 1193 790 1193 963L1193 1150L1191 1151C1190 1151 1160 1152 1124 1154C1089 1156 1058 1157 1055 1158L1050 1158L1050 618Z" clip-path="url(#cut-k)"/></svg>
-          <svg class="title__letter" style="left:65.571%;width:16.393%;--i:4" viewBox="1436 28 359 1190"><clipPath id="cut-u"><path d="M1800 0H1464L1440 104L1441 1000L1446 1040L1460 1085L1478 1118V1200H1800z"/></clipPath><path fill-rule="evenodd" d="M1050 618C1050 186 1050 77 1051 77C1052 77 1083 76 1120 74C1156 72 1188 70 1190 70L1193 70L1193 243C1193 397 1192 455 1190 502L1190 516L1194 495C1205 447 1227 356 1269 194C1297 83 1302 65 1302 65C1302 64 1414 59 1454 57C1460 56 1492 55 1524 53C1556 52 1583 50 1583 50C1584 50 1584 222 1584 508C1584 1000 1584 974 1589 984C1599 1003 1632 1003 1643 983C1649 973 1649 1008 1649 506L1649 47L1651 47C1652 47 1683 45 1718 43C1753 42 1784 40 1787 40L1791 39L1791 509C1790 1028 1791 984 1784 1013C1766 1095 1707 1138 1610 1141C1511 1144 1457 1100 1443 1007C1442 995 1441 975 1441 549L1440 104L1376 325L1311 546L1389 841C1432 1003 1467 1136 1467 1136C1466 1137 1306 1145 1305 1144C1304 1143 1266 986 1243 890C1223 801 1207 728 1196 672C1192 654 1190 640 1189 640C1189 641 1190 649 1190 659C1192 704 1193 790 1193 963L1193 1150L1191 1151C1190 1151 1160 1152 1124 1154C1089 1156 1058 1157 1055 1158L1050 1158L1050 618Z" clip-path="url(#cut-u)"/></svg>
-          <svg class="title__letter" style="left:83.151%;width:17.032%;--i:5" viewBox="1821 28 373 1190"><path fill-rule="evenodd" d="M1825 579C1825 147 1825 38 1826 38C1827 38 1867 36 1914 34C2008 29 2033 28 2053 31C2143 41 2184 93 2189 199C2190 227 2190 382 2189 410C2185 500 2155 552 2093 578C2064 590 2042 594 1979 598L1968 598L1968 855L1968 1111L1966 1112C1965 1112 1935 1113 1900 1115C1864 1117 1833 1118 1830 1119L1825 1119L1825 579ZM1992 458C2026 456 2040 448 2047 425C2050 415 2050 212 2047 202C2042 186 2031 176 2013 173C2007 172 2000 172 1977 174L1968 174L1968 317L1968 459L1973 459C1976 458 1985 458 1992 458Z"/></svg>
-          <span class="title__tape"><i></i></span>
         </h1>
         <p class="hero__theme"><span>THEME THIS TIME: <b>ENSLAVED!</b></span></p>
-        <a class="button hero__cta" href="#register">Lock me in</a>
+        <a class="button hero__cta" href="#register"><svg viewBox="0 0 24 28" aria-hidden="true"><path class="bow" d="M6.5 14V8.5a5.5 5.5 0 0 1 11 0V14"/><path d="M2 12.5h20V27H2z"/><path fill="#fcc010" d="M12 16.6a2.1 2.1 0 0 1 1.2 3.8l.7 3.4h-3.8l.7-3.4a2.1 2.1 0 0 1 1.2-3.8z"/></svg>Lock me in</a>
       </div>
 
       <img class="hero__masjid" src="assets/img/masjid-large.webp" width="2000" height="956" alt="Bahria Grand Jamia Mosque, Lahore" fetchpriority="high">
@@ -86,13 +80,17 @@
           <div class="fact fact--damage">
             <div class="fact__shade" aria-hidden="true"></div>
             <h3>THE DAMAGE</h3>
-            <p class="fact__big">PKR 1400</p>
-            <p class="fact__more"><b>PKR 900</b> for early bird or groups</p>
+            <dl class="fact__prices">
+              <div class="price"><dt>Full ticket</dt><dd>PKR 1600</dd></div>
+              <div class="price price--early"><dt>Early bird</dt><dd>PKR 1100</dd></div>
+              <div class="price price--group"><dt>Group</dt><dd>PKR 1100</dd></div>
+            </dl>
             <p class="note">Less than your last food order.</p>
           </div>
         </div>
 
         <a class="button button--red details__cta" href="#register">Get my ticket</a>
+        <a class="details__son" href="#parents">Registering for your son? Read this first.</a>
       </div>
     </div>
   </section>
@@ -100,6 +98,7 @@
   <!-- ============ VIBE CHECK ============
        Runs entirely in the page (js/vibe.js). Nothing is saved, tracked or sent. -->
   <section class="vibe" id="vibe-check" aria-labelledby="vibe-title">
+    <div class="torn" aria-hidden="true"></div>
     <div class="vibe__tape" aria-hidden="true"><i></i><i></i></div>
     <form class="vibe__in" autocomplete="off">
       <h2 class="vibe__title" id="vibe-title">Vibe check: how many chains you got?</h2>
@@ -431,8 +430,7 @@
       <!-- ********** INSTRUCTOR DETAILS: EDIT HERE **********
            One <li> per person:
              photo  a cut-out in assets/img/, 600 x 672, transparent background. No photo yet? Keep the grey <svg>.
-                    To make it turn to colour, use a COLOUR photo and add  class="is-colour"  to the <img>.
-                    The page shows it in black and white until the cursor is on it, or it is tapped.
+                    Save it in black and white: the page shows it exactly as it is.
              name   inside <button>
              talk   inside card__talk. Leave it empty and it stays hidden.
              line   inside card__line. Leave it empty and it stays hidden.
@@ -471,7 +469,7 @@
         </li>
 
         <li class="card">
-          <div class="card__photo" aria-hidden="true"><img class="is-colour" src="assets/img/instructor-mutee-ur-rehman.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
+          <div class="card__photo" aria-hidden="true"><img src="assets/img/instructor-mutee-ur-rehman.webp" width="600" height="672" alt="" loading="lazy" decoding="async"></div>
           <h3 class="card__name"><button type="button" aria-pressed="false">Dr. Mutee ur Rehman</button></h3>
           <p class="card__talk"></p>
           <p class="card__line"></p>
@@ -479,7 +477,7 @@
 
         <li class="card card--guest">
           <div class="card__photo" aria-hidden="true"><span class="pad"><i></i><i></i></span><img class="card__warning" src="assets/img/warning.webp" width="360" height="338" alt="" loading="lazy" decoding="async"></div>
-          <h3 class="card__name"><button type="button">+3 special guests</button></h3>
+          <h3 class="card__name"><button type="button">+4 special guests</button></h3>
           <p class="card__talk">Still locked</p>
         </li>
       </ul>
@@ -510,7 +508,7 @@
         </li>
         <li class="faq__row">
           <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-4"><span>How much is it?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-4"><div><p>PKR 1400. PKR 900 for early bird or groups.</p></div></div>
+          <div class="faq__a" id="faq-4"><div><p>PKR 1600. PKR 1100 for early bird or groups.</p></div></div>
         </li>
         <li class="faq__row">
           <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-5"><span>Is food included?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
@@ -518,11 +516,11 @@
         </li>
         <li class="faq__row">
           <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-6"><span>Do I have to stay the whole night?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-6"><div><p>That's the plan. The best parts happen after midnight. But we don't stop anyone if they wish to leave.</p></div></div>
+          <div class="faq__a" id="faq-6"><div><p>That's the plan. The best parts happen after midnight. But we don't stop anyone if they wish to leave. Under 18? We'll need your parent's okay first.</p></div></div>
         </li>
         <li class="faq__row">
           <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-7"><span>Can I come with friends?</span><i class="faq__plus" aria-hidden="true"></i></button></h3>
-          <div class="faq__a" id="faq-7"><div><p>Please do. Groups get the PKR 900 price.</p></div></div>
+          <div class="faq__a" id="faq-7"><div><p>Please do. Groups get the PKR 1100 price.</p></div></div>
         </li>
         <li class="faq__row">
           <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-8"><span class="faq__else">Something else?<svg class="faq__ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8C72 1 150 0 184 9c14 8 14 32 2 42C150 60 52 60 14 52 1 42 2 18 16 10 40 2 88 3 118 5M24 14C70 5 148 6 180 14"/></svg></span><i class="faq__plus" aria-hidden="true"></i></button></h3>
@@ -533,9 +531,52 @@
     </div>
   </section>
 
+  <!-- ============ INFORMATION FOR PARENTS ============
+       For parents: plain and formal on purpose. js/parents.js lets the letter settle into place, nothing else. -->
+  <section class="parents" id="parents" aria-labelledby="parents-title">
+    <div class="torn" aria-hidden="true"></div>
+    <div class="letter">
+      <img class="letter__logo" src="assets/img/yc-logo.webp" width="182" height="200" alt="Youth Club" loading="lazy">
+      <h2 class="letter__title" id="parents-title">Information for Parents</h2>
+      <hr class="letter__rule">
+      <div class="letter__text">
+        <div>
+          <h3>About the programme</h3>
+          <p>Lockup Masjid is an overnight programme by Youth Club Lahore for boys aged 14 to 24. It includes talks, dinner, games, one-on-one discussions and Qiyam ul Layl.</p>
+        </div>
+        <div>
+          <h3>Date and venue</h3>
+          <p>Saturday 16 January 2027, 7:00 PM to Sunday 17 January, 6:00 AM. Bahria Grand Mosque, Lahore.</p>
+        </div>
+        <div>
+          <h3>What will be discussed</h3>
+          <p>The talks address challenges many young men face today: excessive phone use, the need for approval, unhealthy relationships, and pornography and other harmful online content. Each talk covers the consequences and practical steps for change.</p>
+        </div>
+        <div>
+          <h3>Supervision</h3>
+          <p>Youth Club Instructors, Team Members and volunteers will be present throughout the night.</p>
+        </div>
+        <div>
+          <h3>Leaving early</h3>
+          <p>Participants under 18 may leave before 6:00 AM only with a parent or guardian's approval.</p>
+        </div>
+        <div>
+          <h3>Fee</h3>
+          <p>PKR 1600, or PKR 1100 for early bird and group registrations. Dinner is included.</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>For any questions, please <a href="tel:+923094923923">call</a> or <a href="https://wa.me/923094923923" target="_blank" rel="noopener">WhatsApp</a> <span class="letter__no">0309 4923 923</span>.</p>
+        </div>
+      </div>
+      <p class="letter__legal">Youth Club is registered with the Securities and Exchange Commission of Pakistan (SECP) under Section 42.</p>
+      <a class="button letter__button" href="#register">Register your son</a>
+    </div>
+  </section>
+
   <!-- ============ REGISTER ============
        The form lives on Tally: edit it at tally.so. js/register.js loads it, tears the ticket off the
-       FAQ sheet, and stamps LOCKED IN once Tally says the form was submitted. Nothing he types is read. -->
+       bottom of the page above, and stamps LOCKED IN once Tally says the form was submitted. Nothing he types is read. -->
   <section class="reg" id="register" aria-labelledby="reg-title">
     <div class="torn" aria-hidden="true"></div>
     <div class="reg__in">
@@ -548,9 +589,9 @@
         <div class="ticket__stub">
           <div class="ticket__stay">
             <dl class="prices">
-              <div><dt>Full ticket</dt><dd><small>PKR</small> 1400</dd></div>
-              <div><dt>Early bird</dt><dd><small>PKR</small> 900</dd></div>
-              <div><dt>Group</dt><dd><small>PKR</small> 900</dd></div>
+              <div class="price"><dt>Full ticket</dt><dd>PKR 1600</dd></div>
+              <div class="price price--early"><dt>Early bird</dt><dd>PKR 1100</dd></div>
+              <div class="price price--group"><dt>Group</dt><dd>PKR 1100</dd></div>
             </dl>
             <div class="ticket__stamp" role="status"></div>
           </div>
@@ -580,6 +621,19 @@
       <p class="foot__last">Just show up.</p>
     </div>
 
+  </div>
+
+  <div class="foot__scene" aria-hidden="true">
+    <i class="foot__mark foot__mark--yellow"></i><i class="foot__mark foot__mark--black"></i>
+    <div class="foot__theme"></div>
+    <div class="foot__masjid"><img src="assets/img/masjid-large.webp" width="2000" height="956" alt="" loading="lazy" decoding="async"></div>
+    <div class="foot__pad"><img src="assets/img/hero-lock-shackle.webp" width="433" height="672" alt="" loading="lazy"><img src="assets/img/hero-lock-body.webp" width="433" height="672" alt="" loading="lazy"></div>
+    <img class="foot__sign" src="assets/img/warning.webp" width="360" height="338" alt="" loading="lazy">
+  </div>
+
+  <div class="foot__band">
+    <div class="torn" aria-hidden="true"></div>
+    <i class="foot__mark" aria-hidden="true"></i>
     <div class="foot__info">
       <address class="foot__event">
         <strong>LOCKUP MASJID</strong>
@@ -596,11 +650,13 @@
         <li><a href="#top">Back to top</a></li>
       </ul>
     </div>
-
+    <p class="foot__legal">Youth Club is registered with the Securities and Exchange Commission of Pakistan (SECP) under Section 42.</p>
     <p class="foot__copy"><img src="assets/img/yc-logo.webp" width="182" height="200" alt="Youth Club" loading="lazy"> <span>© 2027 Youth Club Lahore. All rights reserved.</span></p>
   </div>
-  <div class="foot__masjid"><img src="assets/img/masjid-large.webp" width="2000" height="956" alt="" loading="lazy" decoding="async"></div>
 </footer>
+
+<!-- Floating WhatsApp button: js/whatsapp.js tucks it away while it would cover something -->
+<a class="chat" href="https://wa.me/923094923923?text=Assalamu%20alaikum!%20I%20have%20a%20question%20about%20Lockup%20Masjid." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <script src="js/hero.js" defer></script>
 <script src="js/scroll.js" defer></script>
@@ -611,7 +667,9 @@
 <script src="js/edition.js" defer></script>
 <script src="js/crew.js" defer></script>
 <script src="js/faq.js" defer></script>
+<script src="js/parents.js" defer></script>
 <script src="js/register.js" defer></script>
 <script src="js/footer.js" defer></script>
+<script src="js/whatsapp.js" defer></script>
 </body>
 </html>

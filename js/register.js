@@ -1,4 +1,4 @@
-// Registration: loads the Tally form, tears the ticket off the FAQ sheet, and stamps LOCKED IN
+// Registration: loads the Tally form, tears the ticket off the bottom of the page above, and stamps LOCKED IN
 // when Tally says the form was submitted. Nothing he types is read, stored or logged here.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,10 +66,9 @@
   }
 
   // ---- arrival ---------------------------------------------------------------
-  var faq = document.querySelector('.faq'), sheet = faq.querySelector('.faq__sheet'), source = sheet.lastElementChild;
   var paper = ticket.querySelector('.ticket__paper'), tapes = ticket.querySelector('.ticket__tapes'), perf = ticket.querySelector('.ticket__perf');
-  var prices = Array.prototype.slice.call(ticket.querySelectorAll('.prices div'));
-  var row, rip, m, now = -1, tick0 = 0, last = 0, live = false, lastY = -1, torn = '';
+  var prices = Array.prototype.slice.call(ticket.querySelectorAll('.price'));
+  var rip, gap, m, now = -1, tick0 = 0, last = 0, live = false, lastY = -1, STRIP = 58;     // STRIP: height of the piece torn off
   function part(v, a, b) { return Math.min(1, Math.max(0, (v - a) / (b - a))); }
   function both(t) { return t * t * (3 - 2 * t); }
   var DOWN = 0.5;                                // the ticket has landed
@@ -80,27 +79,18 @@
     return { x: x, y: y };
   }
   function measure() {
-    if (!row) {
-      row = document.createElement('div'); row.className = 'ticket__row'; row.inert = true;
-      rip = document.createElement('i'); rip.className = 'ticket__rip';
-      paper.appendChild(row); paper.appendChild(rip);
+    if (!rip) {
+      rip = document.createElement('i'); rip.className = 'ticket__rip'; paper.appendChild(rip);
+      gap = document.createElement('i'); gap.className = 'reg__gap'; gap.setAttribute('aria-hidden', 'true');
+      section.insertBefore(gap, section.firstChild);
     }
-    row.innerHTML = '';                          // a picture of the last question, open or closed as it is now
-    var copy = source.cloneNode(true);
-    copy.querySelectorAll('[id],button').forEach(function (n) { n.removeAttribute('id'); n.removeAttribute('aria-controls'); n.tabIndex = -1; });
-    copy.removeAttribute('style'); copy.firstElementChild.removeAttribute('style');
-    row.appendChild(copy);
-    var from = place(source, faq), left = place(sheet, faq), to = place(ticket, section);
-    m = {
-      dx: left.x - to.x, dy: faq.offsetTop + from.y - section.offsetTop - to.y,
-      sx: sheet.offsetWidth / ticket.offsetWidth, h: source.offsetHeight, full: ticket.offsetHeight,
-      tilt: parseFloat(getComputedStyle(paper).rotate) || 0.35
-    };
-    // what is left of the sheet: a perforated edge where the ticket was
-    var w = sheet.offsetWidth, y = sheet.offsetHeight - m.h, n = Math.round(w / 9), pts = ['-20px -20px', (w + 20) + 'px -20px', (w + 20) + 'px ' + y + 'px'];
-    for (var i = n; i >= 0; i--) pts.push((w * i / n).toFixed(1) + 'px ' + (y - (i % 2 ? 4 : 0)) + 'px');
-    pts.push('-20px ' + y + 'px');
-    torn = 'polygon(' + pts.join(',') + ')';
+    var to = place(ticket, section), w = ticket.offsetWidth, slant = parseFloat(getComputedStyle(section).marginTop) * -1 || 0;
+    m = { dy: -STRIP - to.y, h: STRIP, full: ticket.offsetHeight, tilt: parseFloat(getComputedStyle(paper).rotate) || 0.35 };
+    // the hole it leaves in the bottom edge of the page above: straight sides, perforated top
+    var n = Math.round(w / 9), pts = ['0 100%'];
+    for (var i = 0; i <= n; i++) pts.push((w * i / n).toFixed(1) + 'px ' + (i % 2 ? 4 : 0) + 'px');
+    pts.push('100% 100%');
+    gap.style.cssText = 'left:' + to.x + 'px;top:' + -STRIP + 'px;width:' + w + 'px;height:' + (STRIP + slant + 2) + 'px;clip-path:polygon(' + pts.join(',') + ')';
   }
   function goal() {
     var h = window.innerHeight;
@@ -108,20 +98,20 @@
   }
   function paint() {
     var v = now, busy = v > 0 && v < 1, moving = v > 0 && v < DOWN;
-    row.style.display = rip.style.display = moving ? '' : 'none';
+    rip.style.display = moving ? '' : 'none';
     ticket.classList.toggle('is-landing', moving);
-    sheet.style.clipPath = v > 0.15 && busy ? torn : '';
+    gap.style.visibility = v > 0.15 && busy ? 'visible' : '';
     if (moving) {
       var line = part(v, 0.02, 0.15), pull = both(part(v, 0.15, 0.24)), fall = part(v, 0.22, 0.46), t = fall * fall * (1.6 - 0.6 * fall), left = 1 - t;
       var bump = Math.sin(part(v, 0.46, DOWN) * Math.PI) * 5;
       rip.style.clipPath = 'inset(-4px ' + (100 - line * 100).toFixed(1) + '% -4px 0)';
       rip.style.opacity = left.toFixed(2);
-      row.style.opacity = (1 - part(t, 0.05, 0.5)).toFixed(2);
       perf.style.opacity = part(fall, 0.85, 1).toFixed(2);
       paper.style.visibility = '';
+      paper.style.opacity = line.toFixed(2);
       paper.style.willChange = 'transform';
       paper.style.rotate = 'none';
-      paper.style.transform = 'translate3d(' + (m.dx * left).toFixed(1) + 'px,' + (m.dy * left + pull * 7 * left - bump).toFixed(1) + 'px,0) rotate(' + (pull * 2.6 * left + m.tilt * t).toFixed(2) + 'deg) scaleX(' + (1 + (m.sx - 1) * left).toFixed(4) + ')';
+      paper.style.transform = 'translate3d(0,' + (m.dy * left + pull * 7 * left - bump).toFixed(1) + 'px,0) rotate(' + (pull * 2.6 * left + m.tilt * t).toFixed(2) + 'deg)';
       var shown = m.h + (Math.min(m.full, window.innerHeight * 1.3) - m.h) * t;
       paper.style.clipPath = 'inset(-10px -20px ' + Math.max(0, m.full - shown).toFixed(0) + 'px -20px)';
     } else { paper.style.cssText = v <= 0 ? 'visibility:hidden' : ''; perf.style.opacity = ''; }
@@ -156,7 +146,7 @@
     live = !calm.matches;
     cancelAnimationFrame(tick0); tick0 = 0;
     if (live) { measure(); now = goal(); paint(); }
-    else if (row) { now = 1; paint(); }
+    else if (rip) { now = 1; paint(); }
   }
   setup();
   calm.addEventListener('change', setup);

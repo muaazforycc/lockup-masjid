@@ -1,4 +1,17 @@
-Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+FONTS USED ON THIS PAGE
+
+Steelfish (steelfish-extrabold.woff2)
+© 2001-2018 Typodermic Fonts Inc.
+Commercial font by Typodermic. Confirm that your licence covers use on a website.
+
+Gameplay (gameplay.woff2)
+Copyright GeronimoFonts 2014, made with FontStruct: http://fontstruct.com/fontstructions/show/1073507
+Creative Commons Attribution Share Alike 3.0: http://creativecommons.org/licenses/by-sa/3.0/
+Converted to WOFF2, otherwise unchanged.
+
+Unbounded (unbounded-regular.woff2, unbounded-bold.woff2)
+Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+Cut down to Latin letters and converted to WOFF2.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

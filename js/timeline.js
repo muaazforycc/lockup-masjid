@@ -5,7 +5,7 @@
   var stage = section.querySelector('.timeline__stage'), track = section.querySelector('.timeline__track');
   var night = section.querySelector('.timeline__night');
   var stops = Array.prototype.slice.call(section.querySelectorAll('.stop'));
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), roomy = window.matchMedia('(min-height: 440px)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), roomy = window.matchMedia('(min-height: 320px)');
   var DARKEST = 0.84;
 
   var live = false, frame = 0, wide = 0, travel = 0, length = 0, lefts = [], mids = [], at = [], drawn = null;
@@ -75,4 +75,5 @@
   calm.addEventListener('change', again);
   roomy.addEventListener('change', again);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+  window.addEventListener('load', again);        // and once the images are in
 })();
