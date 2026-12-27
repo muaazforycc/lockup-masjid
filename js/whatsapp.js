@@ -1,7 +1,7 @@
 // The floating WhatsApp button steps aside whenever it would sit on top of something he needs.
 (function () {
   var chat = document.querySelector('.chat'), frame = 0, settle = 0;
-  var KEEP = '.button, .details__son, .tray, .card__talk, .letter, .ticket, .reg__help, .foot__event, .foot__links, .foot__legal, .foot__copy';
+  var KEEP = '.button, .details__son, .tray, .card__talk, .letter, .reg__title, .reg__line, .ticket, .reg__help, .faq__title, .faq__sheet, .foot__event, .foot__links, .foot__legal, .foot__copy';
   function look() {
     frame = 0;
     var gap = 8, w = chat.offsetWidth, style = getComputedStyle(chat);

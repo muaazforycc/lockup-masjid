@@ -101,6 +101,7 @@
     rip.style.display = moving ? '' : 'none';
     ticket.classList.toggle('is-landing', moving);
     gap.style.visibility = v > 0.15 && busy ? 'visible' : '';
+    gap.style.opacity = (1 - part(v, 0.72, 1)).toFixed(2);
     if (moving) {
       var line = part(v, 0.02, 0.15), pull = both(part(v, 0.15, 0.24)), fall = part(v, 0.22, 0.46), t = fall * fall * (1.6 - 0.6 * fall), left = 1 - t;
       var bump = Math.sin(part(v, 0.46, DOWN) * Math.PI) * 5;
@@ -152,5 +153,11 @@
   calm.addEventListener('change', setup);
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', function () { if (live) { measure(); now = goal(); paint(); } });
+  // Tally keeps resizing the form: take the ticket's new size
+  if ('ResizeObserver' in window) new ResizeObserver(function () { 
+    if (!live || tick0) return;
+    if (now > 0 && now < 1) m.full = ticket.offsetHeight; else measure();
+    now = goal(); paint();
+  }).observe(ticket);
   section.addEventListener('focusin', function (e) { if (live && goal() < 1 && e.target.matches(':focus-visible')) section.scrollIntoView(); });
 })();

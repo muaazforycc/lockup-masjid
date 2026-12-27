@@ -76,4 +76,6 @@
   roomy.addEventListener('change', again);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
   window.addEventListener('load', again);        // and once the images are in
+  // and whenever the page changes height (the form resizes itself, answers open)
+  if ('ResizeObserver' in window) new ResizeObserver(again).observe(document.querySelector('main'));
 })();
